@@ -1,0 +1,23 @@
+"""Assignment 1: Deterministic Agent Loop demo."""
+import sys, os
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+
+from agent_orchestrator.agent import Agent
+
+agent = Agent("AnalyzerAgent")
+
+print("=== Assignment 1: Deterministic Agent Loop ===\n")
+
+inputs = [
+    "System running normally",
+    "Error detected in module X",
+    "All checks passed",
+    "CRITICAL ERROR: disk full",
+]
+
+for text in inputs:
+    result = agent.run(text)
+    print(f"Input: {result['input']}")
+    print(f"  Classification: {result['classification']}")
+    print(f"  Action: {result['action']}")
+    print()
